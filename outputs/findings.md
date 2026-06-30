@@ -20,8 +20,8 @@ This is measured, not assumed. A high value means the integrated hard flux track
 
 ## GOES context
 
-GOES XRS-B fetched via sunpy Fido
-GOES-equivalent class for context: M6.6.
+sunpy not available, GOES skipped: Could not write to SUNPY_CONFIGDIR="/Users/eshaa.sumesh/Library/Application Support/sunpy"
+GOES-equivalent class for context: not retrieved.
 
 Note: SoLEXS and HEL1OS do not cover the GOES 1 to 8 Angstrom band, so neither reads off a class directly. GOES is shown only for context.
 

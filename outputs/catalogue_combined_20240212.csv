@@ -1,0 +1,54 @@
+event_id,association,soft_id,hard_id,hard_onset_utc,soft_onset_utc,soft_peak_utc,impulsive_to_gradual_delay_s,impulsive_to_gradual_delay_min,early_hard_mean_cps,early_hard_rise_rate_cps_per_s,neupert_consistency,soft_peak_rate_cps,hard_peak_rate_cps,notes
+C000,soft-only,S000,,,2024-02-12T00:06:36Z,2024-02-12T00:08:36Z,,,,,,57.4,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C001,soft-only,S001,,,2024-02-12T01:03:44Z,2024-02-12T01:13:49Z,,,,,,46.133,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C002,soft-only,S002,,,2024-02-12T01:17:00Z,2024-02-12T01:19:35Z,,,,,,66.933,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C003,soft-only,S003,,,2024-02-12T01:27:39Z,2024-02-12T01:33:01Z,,,,,,64.4,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C004,matched,S004,H000,2024-02-12T01:36:53Z,2024-02-12T01:36:39Z,2024-02-12T01:39:52Z,178.5,2.97,5.62,0.1724,0.984,271.933,48.6,hard leads soft
+C005,hard-only,,H001,2024-02-12T01:42:38Z,,,,,4.24,-0.046,,,12.2,no associated soft event
+C006,matched,S005,H002,2024-02-12T01:46:41Z,2024-02-12T01:45:51Z,2024-02-12T01:49:31Z,169.5,2.82,8.149,0.0609,0.918,296.0,22.6,hard leads soft
+C007,hard-only,,H003,2024-02-12T01:51:48Z,,,,,4.669,-0.0195,,,13.8,no associated soft event
+C008,matched,S006,H004,2024-02-12T03:23:28Z,2024-02-12T03:25:55Z,2024-02-12T03:48:01Z,1472.5,24.54,0.223,0.0047,0.961,4709.933,1222.8,hard leads soft
+C009,hard-only,,H005,2024-02-12T03:49:53Z,,,,,208.876,-1.0193,,,355.8,no associated soft event
+C010,matched,S007,H006,2024-02-12T05:47:54Z,2024-02-12T05:48:38Z,2024-02-12T05:54:46Z,411.5,6.86,4.124,0.1012,0.982,378.133,86.2,hard leads soft
+C011,matched,S008,H007,2024-02-12T06:04:08Z,2024-02-12T06:04:06Z,2024-02-12T06:05:18Z,69.5,1.16,14.901,0.1163,0.857,227.2,34.2,hard leads soft
+C012,soft-only,S009,,,2024-02-12T06:06:08Z,2024-02-12T06:06:54Z,,,,,,240.467,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C013,soft-only,S010,,,2024-02-12T07:12:36Z,2024-02-12T07:15:58Z,,,,,,69.733,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C014,soft-only,S011,,,2024-02-12T07:27:43Z,2024-02-12T07:29:40Z,,,,,,49.733,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C015,soft-only,S012,,,2024-02-12T07:47:04Z,2024-02-12T07:49:03Z,,,,,,58.8,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C016,soft-only,S013,,,2024-02-12T08:26:57Z,2024-02-12T08:44:05Z,,,,,,108.2,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C017,soft-only,S014,,,2024-02-12T10:56:03Z,2024-02-12T11:10:24Z,,,,,,137.4,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C018,soft-only,S015,,,2024-02-12T11:21:26Z,2024-02-12T11:24:54Z,,,,,,132.133,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C019,hard-only,,H008,2024-02-12T12:07:14Z,,,,,0.529,0.0012,,,14.6,no associated soft event
+C020,soft-only,S016,,,2024-02-12T12:34:28Z,2024-02-12T12:41:12Z,,,,,,167.733,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C021,soft-only,S017,,,2024-02-12T12:46:18Z,2024-02-12T12:46:27Z,,,,,,138.667,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C022,soft-only,S018,,,2024-02-12T12:48:32Z,2024-02-12T12:49:41Z,,,,,,127.333,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C023,matched,S019,H009,2024-02-12T12:54:42Z,2024-02-12T12:57:12Z,2024-02-12T13:07:58Z,795.5,13.26,2.678,0.0051,0.981,526.4,110.2,hard leads soft
+C024,hard-only,,H010,2024-02-12T13:59:54Z,,,,,0.488,-0.0004,,,18.0,no associated soft event
+C025,soft-only,S020,,,2024-02-12T14:20:02Z,2024-02-12T14:29:29Z,,,,,,158.733,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C026,soft-only,S021,,,2024-02-12T14:33:32Z,2024-02-12T14:33:39Z,,,,,,118.467,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C027,soft-only,S022,,,2024-02-12T14:35:50Z,2024-02-12T14:37:05Z,,,,,,110.133,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C028,soft-only,S023,,,2024-02-12T14:37:51Z,2024-02-12T14:37:51Z,,,,,,107.933,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C029,soft-only,S024,,,2024-02-12T14:39:56Z,2024-02-12T14:45:50Z,,,,,,134.333,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C030,soft-only,S025,,,2024-02-12T14:48:50Z,2024-02-12T14:48:50Z,,,,,,122.6,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C031,soft-only,S026,,,2024-02-12T14:59:51Z,2024-02-12T15:05:09Z,,,,,,129.067,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C032,soft-only,S027,,,2024-02-12T15:07:10Z,2024-02-12T15:10:07Z,,,,,,136.667,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C033,soft-only,S028,,,2024-02-12T15:22:06Z,2024-02-12T15:24:00Z,,,,,,140.2,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C034,matched,S029,H011,2024-02-12T15:28:30Z,2024-02-12T15:34:25Z,2024-02-12T15:48:02Z,1171.5,19.52,0.512,0.0023,0.973,701.067,132.8,hard leads soft
+C035,soft-only,S030,,,2024-02-12T16:45:49Z,2024-02-12T16:47:29Z,,,,,,209.467,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C036,soft-only,S031,,,2024-02-12T16:48:13Z,2024-02-12T16:58:28Z,,,,,,225.733,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C037,soft-only,S032,,,2024-02-12T17:00:38Z,2024-02-12T17:05:38Z,,,,,,232.667,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C038,matched,S033,H012,2024-02-12T17:31:59Z,2024-02-12T17:34:26Z,2024-02-12T17:35:51Z,231.5,3.86,1.868,0.0427,0.747,218.333,16.4,hard leads soft
+C039,soft-only,S034,,,2024-02-12T17:41:17Z,2024-02-12T17:42:35Z,,,,,,192.533,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C040,soft-only,S035,,,2024-02-12T18:18:16Z,2024-02-12T18:38:44Z,,,,,,266.067,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C041,hard-only,,H013,2024-02-12T18:29:33Z,,,,,2.025,0.0116,,,11.6,no associated soft event
+C042,soft-only,S036,,,2024-02-12T18:43:54Z,2024-02-12T18:54:26Z,,,,,,283.6,,no associated hard event (HEL1OS duty cycle or faint impulsive phase)
+C043,hard-only,,H014,2024-02-12T18:47:05Z,,,,,3.802,0.0101,,,12.2,no associated soft event
+C044,matched,S037,H015,2024-02-12T19:22:40Z,2024-02-12T19:26:43Z,2024-02-12T19:28:07Z,326.5,5.44,2.488,0.0075,0.038,246.733,8.2,hard leads soft
+C045,matched,S038,H016,2024-02-12T19:45:39Z,2024-02-12T19:55:25Z,2024-02-12T21:17:34Z,5514.5,91.91,3.711,0.0053,0.987,1652.533,21.8,hard leads soft
+C046,hard-only,,H017,2024-02-12T20:35:20Z,,,,,10.562,0.0038,,,117.8,no associated soft event
+C047,hard-only,,H018,2024-02-12T21:07:44Z,,,,,68.587,-0.0355,,,92.8,no associated soft event
+C048,hard-only,,H019,2024-02-12T21:09:45Z,,,,,66.802,-0.0145,,,85.8,no associated soft event
+C049,hard-only,,H020,2024-02-12T21:11:46Z,,,,,63.479,-0.0407,,,80.0,no associated soft event
+C050,hard-only,,H021,2024-02-12T21:13:47Z,,,,,56.884,-0.0663,,,74.0,no associated soft event
+C051,hard-only,,H022,2024-02-12T21:23:52Z,,,,,39.86,-0.0593,,,60.2,no associated soft event
+C052,hard-only,,H023,2024-02-12T22:00:29Z,,,,,9.05,0.0448,,,28.8,no associated soft event
