@@ -97,6 +97,33 @@ def align_channels(
     return AlignedPair(time=grid, soft=soft_grid, hard=hard_grid, cadence=cadence)
 
 
+def regrid_channel(
+    lc: LightCurve,
+    cadence: float,
+    window_utc_unix: tuple[float, float] | None = None,
+) -> LightCurve:
+    """Resample one light curve onto a regular grid at `cadence`.
+
+    Used to run the per-band detectors over the whole day (or a window) on a
+    regular grid so the rolling windows map cleanly to seconds. Duty-cycle gaps
+    are preserved as NaN.
+    """
+    valid_t = lc.time[np.isfinite(lc.rate)]
+    if valid_t.size == 0:
+        raise ValueError("Cannot regrid: channel has no valid samples")
+    lo = float(valid_t.min())
+    hi = float(valid_t.max())
+    if window_utc_unix is not None:
+        lo = max(lo, window_utc_unix[0])
+        hi = min(hi, window_utc_unix[1])
+    if hi <= lo:
+        raise ValueError("Empty regrid window")
+    n = int(np.floor((hi - lo) / cadence)) + 1
+    grid = lo + np.arange(n) * cadence
+    rate = _resample_to_grid(lc, grid, cadence)
+    return LightCurve(time=grid, rate=rate, label=lc.label, instrument=lc.instrument, meta=dict(lc.meta))
+
+
 def to_log_flux(values: np.ndarray, floor: float | None = None) -> np.ndarray:
     """Return log10 of a non-negative signal, flooring non-positive values.
 

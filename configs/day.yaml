@@ -41,6 +41,118 @@ detection:
   # baseline is the rolling median over this many seconds of quiescent signal
   baseline_seconds: 1800
 
+# Per-band onset / flare detection for the finale stack. All detectors are
+# causal: each decision at time t uses only samples up to and including t.
+detect:
+  # soft channel (SoLEXS): slow quiescent baseline plus adaptive threshold and a
+  # CUSUM change detector so faint B/C events are caught beside strong ones.
+  soft:
+    # rolling median window (seconds) for the slowly varying quiescent baseline.
+    baseline_seconds: 1800
+    # robust scatter window (seconds) for the adaptive threshold.
+    scatter_seconds: 600
+    # onset fires when smoothed flux exceeds baseline by this many robust sigma.
+    onset_sigma: 4.0
+    # CUSUM slack as a multiple of robust sigma, and the decision threshold as a
+    # multiple of robust sigma. CUSUM catches slow sustained rises the simple
+    # threshold misses.
+    cusum_slack_sigma: 0.5
+    cusum_threshold_sigma: 5.0
+    # onset also requires a sustained positive gradient over this many seconds.
+    gradient_seconds: 30
+    # light smoothing (seconds) applied causally before detection.
+    smooth_seconds: 15
+    # minimum seconds a candidate must stay above baseline to count as a flare,
+    # and the gap (seconds) below baseline that ends an event. A second rise
+    # after the signal has returned to baseline is a new flare, not a merge.
+    min_duration_seconds: 60
+    end_gap_seconds: 120
+    # an excursion is only a distinct flare if it climbs this fraction of the
+    # peak prominence above its own local trough; stops a long decay's wobble
+    # being split into spurious events.
+    min_prominence_frac: 0.15
+    # the smooth thermal channel can resolve a second rise on a long decay.
+    split_rerise: true
+    # absolute floors so quiescent SoLEXS wobble is not flagged.
+    min_peak_rate: 40.0
+    min_amplitude: 12.0
+    close_on_live_baseline: true
+  # hard channel (HEL1OS): spikier impulsive signal, duty-cycle gaps.
+  hard:
+    baseline_seconds: 600
+    scatter_seconds: 300
+    onset_sigma: 4.0
+    cusum_slack_sigma: 0.5
+    cusum_threshold_sigma: 6.0
+    gradient_seconds: 10
+    smooth_seconds: 5
+    min_duration_seconds: 20
+    end_gap_seconds: 120
+    min_prominence_frac: 0.2
+    # the impulsive phase is one burst; do not chop its decay into sub-events.
+    split_rerise: false
+    # HEL1OS quiescent rate is near zero; require a real impulsive burst.
+    min_peak_rate: 8.0
+    min_amplitude: 5.0
+    close_on_live_baseline: true
+
+# Separate-plus-associated catalogues.
+catalogue:
+  # a soft and a hard event are associated if their onsets fall within this many
+  # seconds of each other (hard usually leads, so the window is asymmetric).
+  assoc_hard_before_soft_seconds: 600
+  assoc_soft_before_hard_seconds: 180
+  # window (seconds) at the start of the hard rise used to measure early hard
+  # activity for the combined record.
+  early_hard_window_seconds: 120
+
+# Forecasting tiers.
+forecast:
+  # deterministic Neupert tier. The early hard rise is detected this many
+  # seconds into the hard onset before the soft peak forecast is emitted.
+  deterministic:
+    # seconds into the detected hard rise at which the soft-peak forecast is
+    # evaluated. The amber warning fires at hard detection; the Neupert
+    # consistency needs a few minutes of soft response to confirm, so this is the
+    # point where the forecast is reported with its confidence. Still well ahead
+    # of the soft peak, preserving lead time.
+    early_window_seconds: 360
+    # Neupert-consistency below this degrades the forecast to low confidence.
+    consistency_floor: 0.6
+    # GOES-equivalent class is a forward-modelled estimate. This is the linear
+    # calibration from log10 soft peak counts/s to log10 GOES-equivalent W/m2,
+    # anchored on this event's known M6.6 (6.6e-5 W/m2) at soft peak ~526 cps
+    # with unit slope. Honest single-point calibration; widen with more events.
+    # [slope, intercept]: log10(F) = slope*log10(cps) + intercept.
+    class_calib_log: [1.0, -6.90]
+    # 1-sigma uncertainty (dex) carried on the forward-modelled class.
+    class_sigma_dex: 0.5
+  # probabilistic short-horizon tier.
+  probabilistic:
+    horizon_minutes: 15
+    # rolling causal feature window (seconds).
+    feature_window_seconds: 300
+    # target class threshold (GOES-equivalent W/m2) for "a flare of at least
+    # this class within the horizon". C1.0 = 1e-6.
+    target_class_wm2: 1.0e-6
+    # step (seconds) between feature samples when building the training table.
+    step_seconds: 60
+    # model: "logistic" or "gboost". Torch is unavailable on this machine, so we
+    # use a CPU scikit-learn model on windowed features and say so honestly.
+    model: "gboost"
+
+# Causal-replay alerting console.
+replay:
+  # wall-clock seconds per simulated second; 0 means as-fast-as-possible.
+  speed: 0.0
+  # only step the replay every this many simulated seconds (decimate for speed).
+  stride_seconds: 10
+  # restrict the replay to this UTC window (defaults to the analysis window).
+  # focused on the M6.6 main impulsive burst for a clean demo.
+  window_utc: ["2024-02-12T12:50:00", "2024-02-12T13:25:00"]
+  # write the alert log here under the outputs dir.
+  log_file: "replay_alerts_20240212.log"
+
 # Neupert analysis. The hard channel is integrated and compared with the soft
 # rise. We measure consistency, we do not assume it.
 neupert:

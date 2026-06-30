@@ -67,7 +67,7 @@ def cumulative_integral(time: np.ndarray, rate: np.ndarray) -> np.ndarray:
     for i in range(time.size):
         r = rate[i]
         t = time[i]
-        if prev_t is not None and np.isfinite(r) and np.isfinite(prev_r):
+        if prev_t is not None and prev_r is not None and np.isfinite(r) and np.isfinite(prev_r):
             dt = t - prev_t
             acc += 0.5 * (r + prev_r) * dt
         out[i] = acc

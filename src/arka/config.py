@@ -76,6 +76,26 @@ class Config:
         d.mkdir(parents=True, exist_ok=True)
         return d
 
+    def hel1os_energy_band_kev(self) -> tuple[float, float]:
+        band = self.raw["hel1os"].get("energy_band_kev", [5.0, 20.0])
+        return float(band[0]), float(band[1])
+
+    def analysis_window_utc(self) -> list[str] | None:
+        return self.raw.get("neupert", {}).get("analysis_window_utc")
+
+    def detect_cfg(self, channel: str) -> dict[str, Any]:
+        """Detection parameters for 'soft' or 'hard'."""
+        return dict(self.raw.get("detect", {}).get(channel, {}))
+
+    def catalogue_cfg(self) -> dict[str, Any]:
+        return dict(self.raw.get("catalogue", {}))
+
+    def forecast_cfg(self) -> dict[str, Any]:
+        return dict(self.raw.get("forecast", {}))
+
+    def replay_cfg(self) -> dict[str, Any]:
+        return dict(self.raw.get("replay", {}))
+
 
 def load_config(config_path: str | Path) -> Config:
     """Load a YAML config. Relative paths inside resolve against the config's dir."""
