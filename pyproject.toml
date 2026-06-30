@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arka"
+version = "0.1.0"
+description = "Project Arka EDA prototype: combined soft and hard X-ray flare analysis from Aditya-L1 (BAH 2026 PS15)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "astropy>=6.0",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# GOES cross-reference via sunpy Fido needs the net and timeseries extras.
+goes = [
+    "sunpy[net,timeseries]>=5.1",
+    "mpl-animators>=1.2",
+    "cdflib>=1.3",
+    "h5netcdf>=1.2",
+    "h5py>=3.9",
+]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

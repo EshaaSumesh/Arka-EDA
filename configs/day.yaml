@@ -1,0 +1,61 @@
+# Project Arka EDA configuration for a single flare-rich day.
+# All paths are resolved relative to the repository root (the parent of this
+# configs/ directory) unless they are absolute. No paths or magic numbers are
+# hardcoded in the source; everything the pipeline needs lives here.
+
+day: "2024-02-12"          # the 12 Feb 2024 M-class flare, the SoLEXS guide warm-up
+label: "20240212"          # used in output filenames
+
+# SoLEXS soft X-ray, SDD2 detector only. SDD1 is not in the public release and
+# its large aperture saturates at solar maximum.
+solexs:
+  detector: "SDD2"
+  lc: "../../PS 15 data/AL1_SLX_L1_20240212_v1.0/SDD2/AL1_SOLEXS_20240212_SDD2_L1.lc.gz"
+  gti: "../../PS 15 data/AL1_SLX_L1_20240212_v1.0/SDD2/AL1_SOLEXS_20240212_SDD2_L1.gti.gz"
+  energy_band_kev: [2.0, 22.0]   # native SoLEXS band; spectral work would ignore < 2.8 keV
+
+# HEL1OS hard X-ray. The day is split into observation windows on PRADAN; we
+# merge them and mark the duty-cycle gaps between them rather than interpolating.
+hel1os:
+  detector: "cdte1"        # one of cdte1, cdte2, czt1, czt2
+  windows:
+    - "../../HEL1OS_clean/2024/02/12/HLS_20240212_000008_42245sec_lev1_V111"
+    - "../../HEL1OS_clean/2024/02/12/HLS_20240212_114413_945sec_lev1_V111"
+    - "../../HEL1OS_clean/2024/02/12/HLS_20240212_115958_43205sec_lev1_V111"
+  # gap longer than this many seconds between consecutive samples is treated as a
+  # real duty-cycle gap and not bridged.
+  gap_seconds: 5.0
+  energy_band_kev: [5.0, 20.0]
+
+# Common analysis grid. Both channels are resampled onto this cadence.
+grid:
+  cadence_seconds: 1.0
+
+# Onset / peak detection for the EDA. Simple, transparent, and configurable.
+detection:
+  # smoothing window (seconds) applied before locating peaks
+  smooth_seconds: 30
+  # onset is flagged when smoothed flux exceeds baseline by this many robust
+  # standard deviations with a sustained positive gradient.
+  onset_sigma: 5.0
+  # baseline is the rolling median over this many seconds of quiescent signal
+  baseline_seconds: 1800
+
+# Neupert analysis. The hard channel is integrated and compared with the soft
+# rise. We measure consistency, we do not assume it.
+neupert:
+  # restrict the lead-time / consistency measurement to a window around the
+  # flare so quiescent noise does not dominate. Times are UTC on the day.
+  analysis_window_utc: ["2024-02-12T11:00:00", "2024-02-12T13:30:00"]
+
+# Optional GOES XRS cross-reference. Network gated; the pipeline runs without it.
+goes:
+  enabled: true
+  # if a local GOES file is supplied, point to it here to skip the network fetch
+  local_file: null
+
+outputs:
+  dir: "outputs"
+
+# Reproducibility
+seed: 20240212
